@@ -1,26 +1,140 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-sage: #c5c8a8;
+  --ink-espresso: #3b3019;
+  --signal-red: #ff1e00;
+  --signal-vermilion: #d9381e;
+  --bg-alabaster: #f4f1ea;
+  --ink-charcoal: #141413;
+  --bg-sand: #eae3d2;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  background-color: var(--bg-sage);
+  color: var(--ink-espresso);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+}
+
+/* High-contrast focus ring per accessibility guidance */
+:where(a:any-link, button, input, [tabindex="0"]):focus-visible {
+  outline: 3px solid var(--signal-red);
+  outline-offset: 3px;
+}
+
+/* Visually hidden utility keeping focusable skip-link reachable */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Carousel track per Modern Web Guidance */
+.carousel-track {
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  touch-action: manipulation;
+  scrollbar-width: none;
+}
+
+.carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-track > * {
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .carousel-track {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Native <dialog> scroll containment */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(16, 16, 15, 0.84);
+  backdrop-filter: blur(6px);
+}
+
+/* Stepped editorial curtain reveal (respects reduced motion) */
+.editorial-reveal {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .editorial-reveal {
+    transition:
+      opacity 520ms steps(8, end),
+      transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+      clip-path 560ms steps(6, end);
+  }
+
+  .editorial-reveal[data-visible="false"] {
+    opacity: 0;
+    transform: translateY(14px);
+    clip-path: inset(0 0 18% 0);
+  }
+
+  .editorial-reveal[data-visible="true"] {
+    opacity: 1;
+    transform: translateY(0);
+    clip-path: inset(0 0 0 0);
+  }
+
+  .photo-curtain {
+    transition:
+      opacity 640ms steps(7, end),
+      clip-path 680ms steps(7, end),
+      transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .photo-curtain[data-visible="false"] {
+    opacity: 0.15;
+    transform: scale(1.04);
+    clip-path: inset(12% 0 12% 0);
+  }
+
+  .photo-curtain[data-visible="true"] {
+    opacity: 1;
+    transform: scale(1);
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* Tabular figures for all metrics and counters */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
